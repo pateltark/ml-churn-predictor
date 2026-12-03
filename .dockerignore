@@ -1,0 +1,12 @@
+venv/
+data/
+!data/background_sample.csv
+notebooks/
+tests/
+.git/
+.github/
+k8s/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
