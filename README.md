@@ -1,25 +1,8 @@
-# Churn Model Deployment
+# ML CHURN PREDICTOR
 
 ![CI](https://github.com/JFGBMath/churn-model-deployment/actions/workflows/ci.yml/badge.svg)
 
-End-to-end machine learning project: from model training to a production-ready,
-containerized API with automated testing, monitoring, and LLM-based
-explainability. Built to demonstrate the full lifecycle of taking a data
-science solution from experimentation to production — not just training a
-model, but serving it, testing it, monitoring it, and making its predictions
-understandable.
-
-## Project Status
-
-| Phase | Description | Status |
-|---|---|---|
-| 1. Model Training | EDA + churn classification model | ✅ Done |
-| 2. API | FastAPI service serving predictions | ✅ Done |
-| 3. Containerization | Docker + docker-compose | ✅ Done |
-| 4. Testing & CI | pytest + GitHub Actions | ✅ Done |
-| 5. Monitoring | Prediction logging + data drift detection | ✅ Done |
-| 6. LLM Explainability | Natural-language prediction explanations | ✅ Done |
-| 7. Kubernetes | Local deployment manifests | ✅ Done |
+A production-style machine learning project that takes a telecom churn model from a notebook all the way to a containerized, tested, monitored and explainable API. The focus isn't just training a model — it's serving it, testing it, watching it in production, and making each prediction easy for a human to understand.
 
 ## Problem
 
@@ -65,34 +48,36 @@ this use case.
 - **Explainability**: SHAP (`LinearExplainer`) + Claude Haiku via Anthropic API
 - **Orchestration**: Kubernetes, local via Minikube
 
-## Repository Structure
-
-churn-model-deployment/
+## Project Structure
+ 
+```text
+ml-churn-predictor/
 ├── .github/workflows/
-│ └── ci.yml # CI: runs tests on every push/PR
-├── api/ # FastAPI service
-│ ├── main.py # App, /health, /predict, /explain endpoints
-│ └── schemas.py # Pydantic request/response models
+│   └── ci.yml                    # CI: runs tests on every push/PR
+├── api/
+│   ├── main.py                   # App, /health, /predict, /explain
+│   └── schemas.py                # Pydantic request/response models
 ├── data/
-│ ├── raw/ # Raw dataset (IBM Telco Customer Churn, extended)
-│ └── background_sample.csv # Reference sample for SHAP explainer
-├── docs/ # Portfolio assets (screenshots, sample outputs)
-├── k8s/ # Kubernetes manifests
-├── logs/ # Prediction logs + drift reports (gitignored)
-├── models/ # Serialized trained model (churn_model.pkl)
+│   ├── raw/                      # IBM Telco Customer Churn (extended)
+│   └── background_sample.csv     # SHAP background sample
+├── docs/                         # Screenshots and sample outputs
+├── k8s/                          # Kubernetes manifests
+├── logs/                         # Prediction logs + drift reports (gitignored)
+├── models/                       # Trained model (churn_model.pkl)
 ├── notebooks/
-│ ├── 01_eda_and_model_training.ipynb
-│ └── 02_drift_detection.ipynb # Data drift analysis (reference vs. production logs)
+│   ├── 01_eda_and_model_training.ipynb
+│   └── 02_drift_detection.ipynb  # Reference vs. production drift analysis
 ├── src/
-│ ├── data_pipeline.py # load_data, clean_data, feature/preprocessing helpers
-│ ├── explain.py # SHAP feature attribution + LLM explanation
-│ └── monitoring.py # log_prediction() — appends each request to logs/predictions.log
+│   ├── data_pipeline.py          # Loading, cleaning, preprocessing helpers
+│   ├── explain.py                # SHAP attribution + LLM explanation
+│   └── monitoring.py             # log_prediction() -> logs/predictions.log
 ├── tests/
-│ └── test_api.py # API endpoint tests
-├── Dockerfile # Builds the API serving image
-├── docker-compose.yml # Runs the containerized API locally
-├── requirements.txt # Full dev environment (training, notebooks, testing)
-└── requirements-api.txt # Lean runtime deps for the API/Docker image
+│   └── test_api.py               # API endpoint tests
+├── Dockerfile                    # API serving image
+├── docker-compose.yml            # Local containerized run
+├── requirements.txt              # Full dev environment
+└── requirements-api.txt          # Lean runtime deps for Docker
+```
 
 
 ## API
@@ -236,7 +221,7 @@ minikube service churn-model-api-service --url
 ### Option A — Docker (recommended, matches production setup)
 
 ```bash
-git clone https://github.com/JFGBMath/churn-model-deployment.git
+git clone https://github.com/pateltark/ml-churn-predictor/tree/main
 cd churn-model-deployment
 
 docker build -t churn-model-api .
@@ -247,7 +232,7 @@ docker compose up
 ### Option B — Local development (for notebooks / retraining)
 
 ```bash
-git clone https://github.com/JFGBMath/churn-model-deployment.git
+git clone https://github.com/pateltark/ml-churn-predictor/tree/main
 cd churn-model-deployment
 
 python -m venv venv
@@ -274,9 +259,9 @@ jupyter notebook notebooks/02_drift_detection.ipynb
 See the Kubernetes section above for the full command sequence.
 
 ## License
-
-MIT
-
-## Author
-
-Tark Patel..
+ 
+Released under the [MIT License](LICENSE).
+ 
+---
+ 
+Built by **[Tark Patel](https://github.com/pateltark)**
